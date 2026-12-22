@@ -40,7 +40,9 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/Bars | Out-Null
-          Copy-Item build/src/app/Bars.exe dist/Bars/
+          $exe = Get-ChildItem -Path build -Recurse -Filter Bars.exe | Select-Object -First 1
+          if (-not $exe) { throw "Bars.exe not found" }
+          Copy-Item $exe.FullName dist/Bars/
           windeployqt --release --no-translations --no-system-d3d-compiler --no-opengl-sw dist/Bars/Bars.exe
           Copy-Item README.md dist/Bars/
           Compress-Archive -Path dist/Bars -DestinationPath Bars-windows-x64.zip
@@ -74,7 +76,9 @@ jobs:
       - name: Package
         run: |
           mkdir -p dist
-          cp -R build/src/app/Bars.app dist/
+          APP=$(find build -name Bars.app -maxdepth 4 -type d | head -1)
+          test -n "$APP" || { echo "Bars.app not found"; exit 1; }
+          cp -R "$APP" dist/
           macdeployqt dist/Bars.app
           # Ad-hoc signature so the app runs on Apple silicon (not notarised).
           codesign --force --deep --sign - dist/Bars.app
