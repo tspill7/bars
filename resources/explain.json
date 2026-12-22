@@ -1,0 +1,293 @@
+{
+  "entries": {
+    "pattern.smpte_rp219": {
+      "title": "SMPTE HD colour bars (RP 219)",
+      "basic": "The standard HD test card. Every block has a job: the tall bars check colour, the bottom row checks black and white levels, and the ramp checks smoothness. Send it down a signal path and compare what arrives with what you sent. If it looks different, something in between is changing the picture.",
+      "engineer": "SMPTE RP 219 (originally ARIB STD-B28) HD/SD-compatible colour bar signal. Four sub-patterns: pattern 1 (7/12 of picture height) carries 75% bars inside a 4:3 centre with *1 sidebars; pattern 2 carries 100% cyan/blue and the *2 option; pattern 3 carries 100% yellow/red, the *3 option and a 0–100% luma ramp; pattern 4 carries 15% sidebars, 0% black, 100% white and the PLUGE. Values here are generated from the R'G'B' levels in the standard and checked against its 10-bit Y'CbCr table. The SD-compatible layout means a 4:3 centre cut still shows a complete set of bars.",
+      "lookFor": "Bars landing in their vectorscope boxes, a straight diagonal ramp on the waveform, the PLUGE −2% strip disappearing into black while +2% is just visible.",
+      "standard": "SMPTE RP 219-2002 (reaffirmed 2008), now RP 219-1:2014; ARIB STD-B28"
+    },
+    "rp219.side1": {
+      "title": "40% grey sidebars",
+      "basic": "A neutral mid-grey that fills the edges of a widescreen picture outside the 4:3 centre. If these are cut off or stretched, something is cropping or rescaling your image.",
+      "engineer": "Sub-pattern *1, 40% grey by default (414 in 10-bit narrow range). Frames the 1440-sample 4:3 area so 16:9↔4:3 conversion, aspect-ratio errors and overscan are obvious. Also a quick mid-level reference on the waveform.",
+      "lookFor": "Equal width on both sides, no colour tint, sitting at 40% on a waveform.",
+      "standard": "SMPTE RP 219 sub-pattern *1"
+    },
+    "rp219.bars": {
+      "title": "75% colour bars",
+      "basic": "The seven main colours at three-quarter strength: white, yellow, cyan, green, magenta, red, blue. If any look wrong (shifted, too pale or too strong), colour is being changed somewhere in the chain.",
+      "engineer": "100/0/75/0 bars: white at 75%, colours built from 75% R'G'B' components. Ordered by descending luma, giving a staircase on a waveform. At 75% amplitude chroma stays within legal limits for composite and component. On a vectorscope each colour should land in its 75% target box; errors show hue (rotation), saturation (distance from centre) or matrix problems (e.g. BT.601 vs BT.709 mismatch, which moves the boxes).",
+      "lookFor": "Vectorscope dots in their boxes; waveform staircase with clean flat tops.",
+      "standard": "SMPTE RP 219 pattern 1"
+    },
+    "rp219.full": {
+      "title": "100% colour patches",
+      "basic": "Full-strength cyan, blue, yellow and red: the most intense colours the signal can carry. Useful for spotting colours that get clipped or dulled.",
+      "engineer": "100% secondaries/primaries in patterns 2 and 3 (e.g. 100% cyan = Y'CbCr 754/615/64 in 10-bit BT.709). They hit the extremes of the Cb/Cr range, so legalisers, gamut limiters and colour-space converters that clip or compress saturated colour show up here first.",
+      "lookFor": "Dots on the vectorscope 100% targets; no softening or hue shift compared with the 75% bars.",
+      "standard": "SMPTE RP 219 patterns 2 and 3"
+    },
+    "rp219.iq": {
+      "title": "I and Q signals",
+      "basic": "Dark colour patches left over from analog NTSC TV. Engineers use them to check colour decoding on a vectorscope. Most people can ignore them.",
+      "engineer": "Optional −I/+I (box *2) and +Q (box *3) components lying on the NTSC I and Q axes (123° and 33°). Historically used to check demodulator phase; still handy as known off-axis vectors. RP 219 defines them as R'G'B' in IRE (e.g. +I = 41.2545/16.6946/0). The standard requires −I to be paired with +Q, so Bars sets both together.",
+      "lookFor": "The −I and +Q vectors falling exactly on the I and Q axis graticule lines.",
+      "standard": "SMPTE RP 219 sub-patterns *2 and *3"
+    },
+    "rp219.sub2white": {
+      "title": "White patch (box *2)",
+      "basic": "A white reference patch. This box can show 75% or 100% white, or an I signal, depending on the setting.",
+      "engineer": "Sub-pattern *2 set to 75% or 100% white instead of ±I. 100% white here gives a peak-white reference next to the 75% stripe.",
+      "standard": "SMPTE RP 219 sub-pattern *2"
+    },
+    "rp219.white75": {
+      "title": "75% white stripe",
+      "basic": "A white stripe at the same level as the top white bar. It should look even from left to right.",
+      "engineer": "Continuous 75% white (721 in 10-bit narrow range) across the 4:3 width. Shows shading or level changes across the frame and gives a reference for the bars above.",
+      "lookFor": "A flat line on the waveform across the whole stripe.",
+      "standard": "SMPTE RP 219 pattern 2"
+    },
+    "rp219.ramp": {
+      "title": "Luma ramp",
+      "basic": "A smooth fade from black to white. It should look perfectly smooth. Visible steps or stripes (banding) mean quality is being lost, for example by heavy compression or too few bits.",
+      "engineer": "Linear luma ramp from 0% (64) to 100% (940) across the 4:3 width. On a waveform it should be a straight diagonal. Steps reveal bit-depth truncation or compression; flattened ends reveal clipping or crushed blacks; a curved line reveals a gamma/transfer change.",
+      "lookFor": "Smooth gradient by eye; straight diagonal on the waveform.",
+      "standard": "SMPTE RP 219 pattern 3"
+    },
+    "rp219.side4": {
+      "title": "15% grey sidebars",
+      "basic": "Dark grey edges at the bottom of the card, matching the grey frame above.",
+      "engineer": "Sub-pattern *4, 15% grey by default (195 in 10-bit). A low-level reference outside the 4:3 area.",
+      "standard": "SMPTE RP 219 sub-pattern *4"
+    },
+    "rp219.black": {
+      "title": "0% black",
+      "basic": "True video black. Every dark level is judged against this.",
+      "engineer": "Reference black: code 64 in 10-bit narrow range (16 in 8-bit). Surrounds the PLUGE so the near-black strips can be compared with it.",
+      "lookFor": "Sitting exactly at 0% (blanking level) on the waveform."
+    },
+    "rp219.white100": {
+      "title": "100% white",
+      "basic": "The brightest normal white the signal allows. Used to set a screen's contrast and to check that nothing clips the highlights.",
+      "engineer": "Peak white: 940 in 10-bit narrow range (235 in 8-bit). Use it to set monitor white level and confirm the chain isn't limiting or clipping highlights.",
+      "lookFor": "Sitting exactly at 100% on the waveform; looks white, not grey or tinted."
+    },
+    "rp219.pluge": {
+      "title": "PLUGE (Picture Line-Up Generation Equipment)",
+      "basic": "Three almost-black strips used to set a screen's brightness. Turn brightness down until the darkest strip (−2%) disappears into the black around it, but the lightest (+4%) is still clearly visible and +2% is only just visible.",
+      "engineer": "Strips at −2%, +2% and +4% around 0% black (10-bit codes 46, 82 and 99). Correct monitor black level: −2% merges with black, +2% barely visible, +4% clearly visible. The −2% strip is below black (sub-black) and only exists in narrow-range signals; a full-range path clips it to black, which is itself a useful diagnostic.",
+      "lookFor": "Set brightness so −2% vanishes and +2% just shows. If −2% and black differ on a full-range screen, levels are being mapped wrongly.",
+      "standard": "SMPTE RP 219 pattern 4; ITU-R BT.814 (PLUGE use)"
+    },
+    "pattern.bars_full": {
+      "title": "Full-height colour bars (EBU)",
+      "basic": "Eight tall bars across the whole screen: white, yellow, cyan, green, magenta, red, blue and black. Simpler than SMPTE bars and common in Europe, Australia and on LED and projection jobs.",
+      "engineer": "EBU bars per EBU Tech 3325 notation white/black/max colour/min colour, e.g. 100/0/75/0 (white 100%, colours 75%) or 100/0/100/0. Read on a waveform and vectorscope; no PLUGE or ramp, so pair with a PLUGE card for monitor line-up.",
+      "lookFor": "A clean staircase on the waveform and dots in the vectorscope boxes (75% or 100% targets to match).",
+      "standard": "EBU Tech 3325; ITU-R BT.471"
+    },
+    "ffbars.bar": {
+      "title": "Colour bar",
+      "basic": "One of the standard bar colours. Compare it with the bars either side: the order goes from brightest to darkest.",
+      "engineer": "Bar level shown in the label. Colours are built from equal R'G'B' amplitudes, so each bar's Y' and CbCr are predictable for the selected colorimetry.",
+      "lookFor": "Correct position on the vectorscope; correct step on the waveform."
+    },
+    "pattern.greyscale": {
+      "title": "Greyscale steps",
+      "basic": "Even steps from black to white. Each step should look a little brighter than the last, with no colour tint. If the dark or bright steps merge together, the display or signal is crushing shadows or clipping highlights.",
+      "engineer": "Equal-level steps (e.g. 11 steps at 10% intervals). Checks transfer linearity on a waveform, grey tracking (no chroma on the vectorscope) and black/white clipping. Steps are in signal level (gamma-encoded), so they don't look perceptually even on every display, and they aren't meant to.",
+      "lookFor": "Every step distinguishable, neutral grey throughout, an even staircase on the waveform."
+    },
+    "greyscale.step": {
+      "title": "Grey step",
+      "basic": "One step of the greyscale. Its level is shown in the label.",
+      "engineer": "Neutral R'=G'=B' level; Cb and Cr should read exactly mid-scale (512 in 10-bit).",
+      "lookFor": "No colour tint; correct level on the waveform."
+    },
+    "pattern.ramp": {
+      "title": "Ramp",
+      "basic": "A smooth fade from dark to bright. It shows banding (visible steps) caused by compression, scaling or too few bits.",
+      "engineer": "Linear code-value ramp in luma or individual R'/G'/B' channels. A narrow ramp (e.g. 20–30%) spread across the full width makes 8-bit vs 10-bit truncation obvious: an 8-bit path shows wide bands, a true 10-bit path is smooth. The stepped option quantises deliberately for counting levels.",
+      "lookFor": "No banding or contouring; straight diagonal on the waveform; no colour in the grey ramp."
+    },
+    "ramp.ramp": {
+      "title": "Ramp",
+      "basic": "Should look perfectly smooth. Visible bands mean detail is being lost.",
+      "engineer": "Hover with the code-value readout to confirm each column steps by the expected code increment.",
+      "lookFor": "Smooth gradient; individual R, G and B ramps reaching full level independently."
+    },
+    "pattern.pluge": {
+      "title": "PLUGE & clipping",
+      "basic": "A dark card for setting screen brightness, plus steps near black and near white that show whether shadows or highlights are being lost.",
+      "engineer": "Black field with the classic −2/+2/+4% PLUGE strips, a near-black step row (−4% to +8%) and a near-white row (90% to 109%). Sub-black and super-white steps only survive narrow-range paths; on a full-range path they clip, which tells you how levels are being mapped.",
+      "lookFor": "PLUGE: −2% invisible, +2% just visible. White row: steps up to 100% distinct; whether 102–109% are distinct tells you if super-white passes."
+    },
+    "pluge.field": {
+      "title": "Black field",
+      "basic": "Plain black. The strips are judged against it.",
+      "engineer": "0% black (64 in 10-bit narrow)."
+    },
+    "pluge.strip": {
+      "title": "PLUGE strip",
+      "basic": "A strip just below or just above black. Adjust brightness so the −2% strip disappears and the +2% strip is only just visible.",
+      "engineer": "Codes 46 (−2%), 82 (+2%) and 99 (+4%) in 10-bit narrow range.",
+      "lookFor": "−2% merges with black; +2% barely visible; +4% clearly visible.",
+      "standard": "ITU-R BT.814"
+    },
+    "pluge.blacksteps": {
+      "title": "Near-black steps",
+      "basic": "Small steps around black. If several merge into one, the display or signal is crushing the shadows.",
+      "engineer": "−4% to +8%. Steps below 0% exist only in narrow range. Use with a waveform to find where a device starts clipping or lifting black.",
+      "lookFor": "Steps from 0% upward all distinguishable."
+    },
+    "pluge.whitesteps": {
+      "title": "Near-white steps",
+      "basic": "Small steps around full white. If the brightest ones merge, highlights are being clipped.",
+      "engineer": "90% to 109%. Above 100% is super-white, legal only within narrow range headroom (up to 1019 in 10-bit). Shows whether a path clips at 100% or passes headroom.",
+      "lookFor": "90–100% distinct. Whether 102–109% are distinct depends on whether super-white is allowed."
+    },
+    "pattern.fullfield": {
+      "title": "Full-field colour",
+      "basic": "The whole screen in one colour. Useful for spotting dead or stuck pixels, uneven brightness, colour tints across a screen and mismatched LED panels.",
+      "engineer": "Uniform field at a chosen R'G'B' level. Use white and grey for uniformity and colour temperature matching, primaries for dead sub-pixels and LED module calibration mismatch, black for light leakage and blooming.",
+      "lookFor": "Even colour and brightness edge to edge; no odd pixels or modules."
+    },
+    "fullfield.field": {
+      "title": "Field colour",
+      "basic": "The level of each colour channel is shown in the label.",
+      "engineer": "R'G'B' levels as shown; hover for exact code values."
+    },
+    "pattern.crosshatch": {
+      "title": "Crosshatch & geometry",
+      "basic": "A grid of square cells with a circle. It shows whether the picture is stretched, squashed, cropped or off-centre. Squares should be square and the circle round.",
+      "engineer": "Grid built outward from the picture centre with square cells, frame-edge border, centre cross and circles. Checks geometry, linearity, scaling and overscan, projector keystone and convergence, and LED/projection alignment. Line width is in pixels, so view at 1:1 to judge sharpness.",
+      "lookFor": "All four border edges visible; square cells; a round circle; the centre cross in the middle of the screen."
+    },
+    "crosshatch.grid": {
+      "title": "Grid",
+      "basic": "Lines should be straight, evenly spaced and the same thickness everywhere.",
+      "engineer": "Uneven spacing indicates non-linear scaling; soft or doubled lines indicate scaling or convergence errors.",
+      "lookFor": "Straight, even lines; visible border on all four edges."
+    },
+    "pattern.checker": {
+      "title": "Checkerboard",
+      "basic": "Alternating light and dark squares. At 1-pixel size it shows the finest detail a screen can display. If it looks like flat grey or has wavy patterns, the picture is being rescaled somewhere.",
+      "engineer": "Pixel-level checkerboard. Any resampling, chroma subsampling of a coloured version, or display scaling turns a 1-px pattern into grey mush or moiré, so it's a quick test that a path is 1:1 pixel mapped. Larger cells check sharpness and ringing.",
+      "lookFor": "Crisp, even checks across the whole screen at 1:1 zoom."
+    },
+    "checker.field": {
+      "title": "Checkerboard",
+      "basic": "Should look crisp and even everywhere.",
+      "engineer": "Use the 1:1 zoom in the preview: the fit view is scaled and will show moiré itself."
+    },
+    "pattern.zoneplate": {
+      "title": "Zone plate",
+      "basic": "Rings that get finer towards the edges. It shows how much fine detail survives. Extra ghost rings or patterns appearing elsewhere mean detail is being aliased by scaling or compression.",
+      "engineer": "Circular or linear frequency sweep (phase ∝ r²). Spatial frequency rises linearly with distance from the centre up to the selected fraction of Nyquist. Aliasing shows as false, secondary ring centres; filtering shows as the rings fading before the edge. Good for evaluating scalers, deinterlacers and codecs.",
+      "lookFor": "Rings fading out smoothly with no false patterns."
+    },
+    "zoneplate.field": {
+      "title": "Zone plate",
+      "basic": "Look for extra rings or patterns that shouldn't be there.",
+      "engineer": "View at 1:1; the scaled preview introduces its own aliasing."
+    },
+    "pattern.ledmap": {
+      "title": "LED cabinet map",
+      "basic": "Divides the picture into LED wall tiles (cabinets) with numbers. Use it to check every cabinet is in the right place and mapped correctly, and to spot a tile that is dead, swapped or rotated.",
+      "engineer": "Cabinet grid at the given pixel size with outlines, diagonals and column.row or sequential numbering. Diagonals must run continuously across cabinet edges; breaks reveal mapping offsets. Set the card size to the processor's canvas (e.g. 3840×1080) so cabinets line up 1:1.",
+      "lookFor": "Numbers in the right order; outlines sitting exactly on the physical tile seams; diagonals unbroken."
+    },
+    "ledmap.cabinet": {
+      "title": "LED cabinet",
+      "basic": "One LED tile. Its column and row are shown in the label and on the tile.",
+      "engineer": "Rectangle at the configured cabinet size; partial cabinets appear at the right/bottom when the canvas isn't an exact multiple."
+    },
+    "layer.motion": {
+      "title": "Centre motion element",
+      "basic": "A moving shape, often a star, placed over the card. If the picture ever freezes anywhere in the chain, the movement stops, so you can tell at a glance that a feed is live. It can hold your logo and text inside it.",
+      "engineer": "Animated container layer (rotate, pulse, orbit) driven by real time, so motion stays continuous across outputs and frame rates. Child layers are positioned relative to the shape (50/50 = centre; sizes are a percentage of the shape's diameter) and can follow its rotation and pulse. It covers measurement areas when placed over bars; Bars warns unless allowed.",
+      "lookFor": "Smooth, continuous motion. A stall or jump means a frozen, dropped or repeated frame upstream."
+    },
+    "layer.text": {
+      "title": "Text",
+      "basic": "Text on the card, such as an output name, show name or clock. Use {tokens} like {output}, {venue} or {time} so the text fills itself in.",
+      "engineer": "Text sized as a percentage of frame height so it scales with resolution. Colours are converted to the output's code values, so brand white lands on exactly 100% in narrow-range output. Tokens with time ({time}, {timecode}) animate the card.",
+      "lookFor": "Readable on every display; inside graphics safe if it must not be cropped."
+    },
+    "layer.image": {
+      "title": "Logo / image",
+      "basic": "A logo or picture. It can use the brand kit's logo, so changing the kit updates every card.",
+      "engineer": "PNG/JPEG/SVG, embedded in the card file for portability. Pixel values are mapped into the output's code range (e.g. 64–940 in 10-bit narrow), so logo whites match 100% white. SVGs are re-rendered at the exact output size for sharp edges.",
+      "lookFor": "Sharp edges at the output resolution; correct colours."
+    },
+    "layer.box": {
+      "title": "Box",
+      "basic": "A coloured panel, for example behind a title or as an ident strip.",
+      "engineer": "Rectangle sized as a percentage of frame width and height, with optional outline and rounding."
+    },
+    "layer.circle": {
+      "title": "Circle",
+      "basic": "A true circle. If the picture is stretched or squashed anywhere in the chain, it turns into an oval.",
+      "engineer": "Diameter is a percentage of frame height, so on square-pixel outputs it must stay circular. An oval shows anamorphic scaling or incorrect pixel aspect ratio."
+    },
+    "layer.safearea": {
+      "title": "Safe areas & aspect markers",
+      "basic": "Boxes showing where important content and text should stay so that screens which crop the edges don't cut them off. Markers show where other picture shapes (like 4:3) fit.",
+      "engineer": "Action safe 93% and graphics (title) safe 90% for 16:9 per SMPTE ST 2046-1 / EBU R 95. Aspect markers show 4:3, 14:9, 1.85:1 and 2.39:1 extraction areas: pillarbox lines for narrower shapes, letterbox lines for wider ones.",
+      "lookFor": "All markers visible on the display: if the action-safe box touches the screen edge, the display is overscanning.",
+      "standard": "SMPTE ST 2046-1; EBU R 95"
+    },
+    "layer.motionbar": {
+      "title": "Motion bar",
+      "basic": "A small bar that moves continuously. If it stops or jumps, the picture has frozen or is dropping frames somewhere.",
+      "engineer": "Real-time driven indicator for frozen frames, dropped or repeated frames and judder. Back-and-forth movement makes repeated frames easy to see as hesitations at constant speed.",
+      "lookFor": "Constant, smooth movement."
+    },
+    "signal.range": {
+      "title": "Signal range",
+      "basic": "Narrow range (video levels) puts black at 16 and white at 235 in 8-bit, leaving a little room below black and above white. Full range (PC levels) uses every value from 0 to 255. Mixing them up makes pictures look washed out or crushed.",
+      "engineer": "Narrow: 8-bit 16–235, 10-bit 64–940 (codes 0–3 and 1020–1023 reserved). Full: 0–2ⁿ−1. Broadcast SDI is narrow; computer graphics and most LED/projection inputs are full. PLUGE −2% and super-white only exist in narrow range."
+    },
+    "signal.bits": {
+      "title": "Bit depth",
+      "basic": "How many brightness steps each colour has: 8-bit has 256, 10-bit has 1,024. More bits mean smoother gradients.",
+      "engineer": "8/10/12/16-bit code values. Files above 8-bit are written as 16-bit with codes MSB-aligned (10-bit code × 64)."
+    },
+    "signal.colorimetry": {
+      "title": "Colorimetry",
+      "basic": "The colour standard: BT.709 for HD, BT.2020 for UHD/wide colour, BT.601 for old SD. The same numbers mean slightly different colours in each.",
+      "engineer": "Selects luma coefficients (Kr/Kb) for the Y'CbCr readout and metadata. Bar R'G'B' levels are the same in every colorimetry; the Y'CbCr values differ."
+    }
+  },
+  "glossary": [
+    {"title": "Action safe", "basic": "The area (93% of the frame for 16:9) inside which all important action should stay so it isn't cropped by screens that overscan.", "engineer": "SMPTE ST 2046-1 / EBU R 95 define action safe at 93% and graphics safe at 90% of width and height for 16:9 production."},
+    {"title": "Graphics safe (title safe)", "basic": "A smaller box (90%) where text and logos should stay so they are never cut off.", "engineer": "Historically 80% for 4:3 CRTs; 90% for modern 16:9 per SMPTE ST 2046-1."},
+    {"title": "Narrow range / full range", "basic": "Two ways of using the available numbers. Video uses narrow range (black 16, white 235 in 8-bit); computers use full range (0–255). A mismatch makes the picture look washed out or too contrasty.", "engineer": "Also called legal/limited vs full/PC/data levels. 10-bit narrow: 64–940 luma, 64–960 chroma."},
+    {"title": "Bit depth", "basic": "How many steps of brightness each colour channel has. 8-bit = 256 steps, 10-bit = 1,024. Too few steps causes visible banding.", "engineer": "Broadcast production is usually 10-bit 4:2:2; HDR requires at least 10-bit."},
+    {"title": "Colorimetry / colourspace", "basic": "The colour standard a signal uses: BT.709 (HD), BT.2020 (UHD/HDR), BT.601 (SD) or sRGB (computers).", "engineer": "Defines primaries, white point and Y'CbCr matrix coefficients. A matrix mismatch shifts bars on the vectorscope."},
+    {"title": "Transfer function (gamma, PQ, HLG)", "basic": "The rule that turns code values into actual brightness on a screen. PQ and HLG are the two HDR systems.", "engineer": "SDR uses BT.1886 display gamma. HDR uses PQ (SMPTE ST 2084, absolute luminance) or HLG (ARIB STD-B67, relative, broadcast-friendly). Both are defined in ITU-R BT.2100."},
+    {"title": "Waveform monitor", "basic": "A scope that shows brightness across the picture, from black at the bottom to white at the top. Bars make a staircase on it.", "engineer": "Displays luma (or R'G'B' parade) amplitude against horizontal position, line by line."},
+    {"title": "Vectorscope", "basic": "A scope that shows colour as dots on a circle. Each colour bar should land in its own target box.", "engineer": "Plots Cb against Cr. Angle = hue, distance from centre = saturation. Graticule boxes mark 75% and 100% bar targets."},
+    {"title": "PLUGE", "basic": "Picture Line-Up Generation Equipment: strips just below and above black for setting monitor brightness.", "engineer": "Typically −2%, +2% and +4% around black (ITU-R BT.814). −2% should be invisible, +2% just visible."},
+    {"title": "Colour bars", "basic": "A test pattern of colour stripes with known values, used to check colour and levels along a signal path.", "engineer": "Main variants: SMPTE RP 219 (HD), SMPTE EG 1 (SD NTSC), EBU bars (100/0/75/0), ITU-R BT.2111 (HDR)."},
+    {"title": "75% vs 100% bars", "basic": "75% bars are the safe everyday reference; 100% bars test the limits.", "engineer": "75% colour amplitude keeps chroma within legal composite limits; 100% bars hit the edges of the Cb/Cr range and reveal clipping or gamut limiting."},
+    {"title": "Super-white and sub-black", "basic": "Levels slightly above white or below black. They exist only in narrow-range video, in the headroom.", "engineer": "10-bit codes 941–1019 (super-white) and 4–63 (sub-black). Often clipped by legalisers and lost entirely in full-range paths."},
+    {"title": "Banding", "basic": "Visible steps in what should be a smooth gradient, caused by too few bits or heavy compression.", "engineer": "Quantisation contouring. Check with narrow ramps; an 8-bit link shows 4× wider steps than 10-bit."},
+    {"title": "Overscan", "basic": "When a screen crops the edges of the picture and enlarges the rest. Safe areas exist because of it.", "engineer": "Legacy CRT behaviour still enabled by default on many TVs. Use a frame-edge border to confirm 1:1 (no overscan)."},
+    {"title": "Frame rate", "basic": "How many pictures per second: e.g. 25 or 50 in Europe/Australia, 29.97 or 59.94 in North America.", "engineer": "NTSC-derived rates are ×1000/1001 (e.g. 60000/1001 = 59.94)."},
+    {"title": "Drop-frame timecode", "basic": "A way of counting frames at 29.97/59.94 so the timecode stays in step with the real clock.", "engineer": "Skips frame numbers 00 and 01 (00–03 at 59.94) at the start of every minute except every tenth minute. Shown with a ';' separator."},
+    {"title": "Genlock", "basic": "Locking every device to one shared timing signal so switching between sources is clean.", "engineer": "Reference via bi-level (black burst), tri-level sync or PTP (SMPTE ST 2059) in IP facilities."},
+    {"title": "Line-up tone", "basic": "A steady 1 kHz tone at a reference level, the audio equivalent of bars.", "engineer": "−18 dBFS (EBU R 68; Europe and Australia) or −20 dBFS (SMPTE RP 155; US)."},
+    {"title": "Stereo ident", "basic": "A tone that is briefly interrupted on the left channel, so you can tell left from right and catch swapped channels.", "engineer": "EBU stereo ident: 1 kHz with the left channel interrupted (250 ms) every 3 seconds. BBC GLITS is a variant."},
+    {"title": "AV sync (lip sync)", "basic": "Whether sound and picture arrive together. Tested with a flash and a beep at the same moment.", "engineer": "EBU R 37 tolerances: audio no more than 40 ms early or 60 ms late at the transmitter."},
+    {"title": "SDI", "basic": "Serial Digital Interface: the coax cable connection used in broadcast.", "engineer": "SMPTE ST 259 (SD) to ST 2082 (12G). Carries narrow-range Y'CbCr, embedded audio and timecode."},
+    {"title": "NDI", "basic": "A way of sending video over an ordinary computer network.", "engineer": "Vizrt/NewTek protocol, compressed (SpeedHQ) or HX (H.264/H.265) over IP."},
+    {"title": "SMPTE ST 2110", "basic": "The broadcast standard for sending uncompressed video, audio and data over IP networks.", "engineer": "Separate essence streams (-20 video, -30 audio, -40 ancillary) timed by PTP (ST 2059)."},
+    {"title": "Chroma subsampling (4:2:2, 4:2:0)", "basic": "Saving bandwidth by sending colour at a lower resolution than brightness. Fine colour detail gets softer.", "engineer": "4:2:2 halves horizontal chroma resolution; 4:2:0 also halves vertical. Coloured 1-px detail reveals it."},
+    {"title": "LED cabinet", "basic": "One tile of an LED video wall. Walls are built from many cabinets, each with a fixed number of pixels.", "engineer": "Typical cabinets are 500×500 mm or 500×1000 mm; pixel count depends on pitch (e.g. 2.6 mm ≈ 192×192 px per 500 mm)."},
+    {"title": "Pixel pitch", "basic": "The distance between LEDs on a wall. Smaller pitch means more pixels and a sharper picture up close.", "engineer": "Measured centre to centre in mm. A rough viewing distance in metres is pitch in mm × 1–3."},
+    {"title": "Moiré and aliasing", "basic": "False wavy patterns that appear when fine detail is resized or captured by a camera.", "engineer": "Frequencies above Nyquist folding back. Zone plates and 1-px checkerboards make it visible."},
+    {"title": "MSB-aligned", "basic": "How a 10-bit value is stored in a 16-bit file: shifted up so the file reads correctly as 16-bit.", "engineer": "10-bit code × 64 (left shift by 6). For example, code 940 is stored as 60160."}
+  ]
+}
