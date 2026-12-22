@@ -61,7 +61,7 @@ jobs:
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
         with:
-          version: ${{ env.QT_VERSION }}
+          version: '6.10.*'  # Qt 6.8 links the AGL framework, which current macOS SDKs no longer ship
           cache: true
 
       - name: "Configure (universal: Apple silicon + Intel)"
